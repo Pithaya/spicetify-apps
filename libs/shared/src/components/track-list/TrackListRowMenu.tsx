@@ -7,9 +7,9 @@ import { getPlatform } from '@shared/utils/spicetify-utils';
 import { getTranslation } from '@shared/utils/translations.utils';
 import { Radio } from 'lucide-react';
 import React from 'react';
+import { AddToPlaylistMenuItem } from '../menus/AddToPlaylistMenuItem';
 import { ArtistSelectionMenu } from '../menus/ArtistSelectionMenu';
 import { Menu } from '../menus/Menu';
-import { PlaylistSelectionMenu } from '../menus/PlaylistSelectionMenu';
 import { SubmenuItem } from '../menus/SubmenuItem';
 
 export type Props = {
@@ -86,13 +86,7 @@ export function RowMenu(props: Readonly<Props>): JSX.Element {
 
     return (
         <Menu>
-            <SubmenuItem
-                label={getTranslation(['contextmenu.add-to-playlist'])}
-                submenu={
-                    <PlaylistSelectionMenu tracksUri={[props.track.uri]} />
-                }
-                leadingIcon={<SpotifyIcon icon="plus2px" iconSize={16} />}
-            />
+            <AddToPlaylistMenuItem tracksUri={[props.track.uri]} />
 
             {trackMenuItem}
 
@@ -118,14 +112,13 @@ export function RowMenu(props: Readonly<Props>): JSX.Element {
             ) : (
                 <SubmenuItem
                     label={getTranslation(['contextmenu.go-to-artist'])}
-                    submenu={
-                        <ArtistSelectionMenu
-                            artists={props.track.artists}
-                            onArtistClick={props.onArtistClick}
-                        />
-                    }
                     leadingIcon={<SpotifyIcon icon="artist" iconSize={16} />}
-                />
+                >
+                    <ArtistSelectionMenu
+                        artists={props.track.artists}
+                        onArtistClick={props.onArtistClick}
+                    />
+                </SubmenuItem>
             )}
 
             <Spicetify.ReactComponent.MenuItem

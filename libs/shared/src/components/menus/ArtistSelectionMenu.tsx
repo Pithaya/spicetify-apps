@@ -1,5 +1,4 @@
 import React from 'react';
-import { Menu } from './Menu';
 
 export type Props = {
     artists: { name: string; uri: string }[];
@@ -8,7 +7,7 @@ export type Props = {
 
 export function ArtistSelectionMenu(props: Readonly<Props>): JSX.Element {
     return (
-        <Menu>
+        <>
             {props.artists.map((a) => {
                 return (
                     <Spicetify.ReactComponent.MenuItem
@@ -21,6 +20,6 @@ export function ArtistSelectionMenu(props: Readonly<Props>): JSX.Element {
                     </Spicetify.ReactComponent.MenuItem>
                 );
             })}
-        </Menu>
+        </>
     );
 }

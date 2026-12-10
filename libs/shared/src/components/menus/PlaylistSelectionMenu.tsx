@@ -2,7 +2,6 @@ import type { Playlist } from '@shared/platform/rootlist';
 import { getRootlistPlaylists } from '@shared/utils/rootlist-utils';
 import { getPlatform } from '@shared/utils/spicetify-utils';
 import React, { useEffect, useState } from 'react';
-import { Menu } from './Menu';
 
 export type Props = {
     tracksUri: string[];
@@ -33,7 +32,7 @@ export function PlaylistSelectionMenu(props: Readonly<Props>): JSX.Element {
     }
 
     return (
-        <Menu>
+        <>
             {playlists.map((p) => {
                 return (
                     <Spicetify.ReactComponent.MenuItem
@@ -46,6 +45,6 @@ export function PlaylistSelectionMenu(props: Readonly<Props>): JSX.Element {
                     </Spicetify.ReactComponent.MenuItem>
                 );
             })}
-        </Menu>
+        </>
     );
 }
