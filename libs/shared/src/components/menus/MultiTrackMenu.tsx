@@ -3,9 +3,8 @@ import { addToQueuePath } from '@shared/icons/icons';
 import { getPlatform } from '@shared/utils/spicetify-utils';
 import { getTranslation } from '@shared/utils/translations.utils';
 import React from 'react';
+import { AddToPlaylistMenuItem } from './AddToPlaylistMenuItem';
 import { Menu } from './Menu';
-import { PlaylistSelectionMenu } from './PlaylistSelectionMenu';
-import { SubmenuItem } from './SubmenuItem';
 
 export type Props = {
     tracksUri: string[];
@@ -20,11 +19,7 @@ export function MultiTrackMenu(props: Readonly<Props>): JSX.Element {
 
     return (
         <Menu>
-            <SubmenuItem
-                label={getTranslation(['contextmenu.add-to-playlist'])}
-                submenu={<PlaylistSelectionMenu tracksUri={props.tracksUri} />}
-                leadingIcon={<SpotifyIcon icon="plus2px" iconSize={16} />}
-            />
+            <AddToPlaylistMenuItem tracksUri={props.tracksUri} />
 
             <Spicetify.ReactComponent.MenuItem
                 onClick={addToQueue}
