@@ -1,36 +1,28 @@
-type WebpackModuleFactory = (...args: unknown[]) => unknown;
-
 type WebpackRequire = ((id: string) => Record<string, unknown>) & {
-    m: Record<string, WebpackModuleFactory>;
+    m: Record<string, () => unknown>;
 };
 
-type WebpackChunkArray = {
+type WebpackChunks = {
     push: (
         chunk: [symbol[], object, (require: WebpackRequire) => void],
-    ) => unknown;
+    ) => void;
 };
-
-let webpackRequire: WebpackRequire | null | undefined;
 
 /**
  * Get the Spotify client's webpack `require`, the same way the Spicetify wrapper does.
  * @returns The require function, or null if the client's chunk array is not available.
  */
-export function getWebpackRequire(): WebpackRequire | null {
-    if (webpackRequire !== undefined) {
-        return webpackRequire;
-    }
-
+function getWebpackRequire(): WebpackRequire | null {
     const globals = window as unknown as Record<
         string,
-        WebpackChunkArray | undefined
+        WebpackChunks | undefined
     >;
     const chunks =
         globals.rspackChunk ??
         globals.rspackChunkclient_web ??
         globals.webpackChunkclient_web;
 
-    webpackRequire = null;
+    let webpackRequire: WebpackRequire | null = null;
     chunks?.push([
         [Symbol('spicetify-apps')],
         {},
@@ -43,13 +35,16 @@ export function getWebpackRequire(): WebpackRequire | null {
 }
 
 /**
- * Find the exports of the first Spotify client module whose source contains every given string.
- * Module ids and export names change between Spotify releases; the strings in a module's source are more stable.
- * @param sourceIncludes Strings that must all appear in the module's source.
- * @returns The module's exports, or null if no loaded module matches.
+ * Find the exports of the Spotify client module whose source contains every given marker.
+ * Module ids and export names change between Spotify releases, so this matches on strings
+ * in the module's source, as the Spicetify wrapper does for `Spicetify.ReactComponent`.
+ * Modules Spicetify adds (`spicetify-routes-*`, i.e. custom apps) are skipped: the caller's
+ * own bundle contains the markers too.
+ * @param markers Strings that must all appear in the module's source.
+ * @returns The module's exports, or null if no single loaded module matches.
  */
 export function findModuleBySource(
-    sourceIncludes: string[],
+    markers: string[],
 ): Record<string, unknown> | null {
     const require = getWebpackRequire();
 
@@ -57,17 +52,14 @@ export function findModuleBySource(
         return null;
     }
 
-    for (const [id, factory] of Object.entries(require.m)) {
-        const source = factory.toString();
-
-        if (sourceIncludes.every((s) => source.includes(s))) {
-            try {
-                return require(id);
-            } catch {
-                return null;
-            }
+    const ids = Object.keys(require.m).filter((id) => {
+        if (id.startsWith('spicetify-')) {
+            return false;
         }
-    }
 
-    return null;
+        const source = require.m[id].toString();
+        return markers.every((marker) => source.includes(marker));
+    });
+
+    return ids.length === 1 ? require(ids[0]) : null;
 }

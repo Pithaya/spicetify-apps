@@ -9,55 +9,49 @@ export type Props = {
     tracksUri: string[];
 };
 
-type NativeAddToPlaylistMenuItemType = (props: {
-    uris: string[];
-}) => JSX.Element | null;
+type NativeAddToPlaylistMenuItem = (props: { uris: string[] }) => JSX.Element;
 
-let nativeAddToPlaylistMenuItem:
-    | NativeAddToPlaylistMenuItemType
-    | null
-    | undefined;
+let nativeMenuItem: NativeAddToPlaylistMenuItem | null | undefined;
 
 /**
- * Find the "Add to playlist" menu item Spotify uses in its own track menus.
- * It brings the "Find a playlist" filter, the "New playlist" entry, playlist folders,
- * and a submenu that is positioned to stay on screen.
+ * Find the "Add to playlist" item Spotify uses in its own track menus, once.
+ * @returns The component, or null if this Spotify release doesn't have it where expected.
  */
-function getNativeAddToPlaylistMenuItem(): NativeAddToPlaylistMenuItemType | null {
-    if (nativeAddToPlaylistMenuItem !== undefined) {
-        return nativeAddToPlaylistMenuItem;
+function getNativeMenuItem(): NativeAddToPlaylistMenuItem | null {
+    if (nativeMenuItem === undefined) {
+        const exports = Object.values(
+            findModuleBySource([
+                'contextmenu.find-playlist',
+                'isSmartRecommendation',
+            ]) ?? {},
+        );
+
+        nativeMenuItem =
+            exports.length === 1 && typeof exports[0] === 'function'
+                ? (exports[0] as NativeAddToPlaylistMenuItem)
+                : null;
     }
 
-    const module = findModuleBySource([
-        'contextmenu.find-playlist',
-        'isSmartRecommendation',
-    ]);
-    const exports = module === null ? [] : Object.values(module);
-
-    nativeAddToPlaylistMenuItem =
-        exports.length === 1 && typeof exports[0] === 'function'
-            ? (exports[0] as NativeAddToPlaylistMenuItemType)
-            : null;
-
-    return nativeAddToPlaylistMenuItem;
+    return nativeMenuItem;
 }
 
 /**
- * "Add to playlist" menu item. Uses Spotify's own item when it can be found,
- * and falls back to a basic list of the user's playlists otherwise.
+ * "Add to playlist" menu item. Uses Spotify's own item, with its "Find a playlist" filter,
+ * "New playlist" entry and playlist folders, and falls back to a list of the user's playlists.
  */
 export function AddToPlaylistMenuItem(props: Readonly<Props>): JSX.Element {
-    const NativeAddToPlaylistMenuItem = getNativeAddToPlaylistMenuItem();
+    const NativeMenuItem = getNativeMenuItem();
 
-    if (NativeAddToPlaylistMenuItem !== null) {
-        return <NativeAddToPlaylistMenuItem uris={props.tracksUri} />;
+    if (NativeMenuItem !== null) {
+        return <NativeMenuItem uris={props.tracksUri} />;
     }
 
     return (
         <SubmenuItem
             label={getTranslation(['contextmenu.add-to-playlist'])}
-            submenu={<PlaylistSelectionMenu tracksUri={props.tracksUri} />}
             leadingIcon={<SpotifyIcon icon="plus2px" iconSize={16} />}
-        />
+        >
+            <PlaylistSelectionMenu tracksUri={props.tracksUri} />
+        </SubmenuItem>
     );
 }

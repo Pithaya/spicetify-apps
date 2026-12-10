@@ -112,14 +112,13 @@ export function RowMenu(props: Readonly<Props>): JSX.Element {
             ) : (
                 <SubmenuItem
                     label={getTranslation(['contextmenu.go-to-artist'])}
-                    submenu={
-                        <ArtistSelectionMenu
-                            artists={props.track.artists}
-                            onArtistClick={props.onArtistClick}
-                        />
-                    }
                     leadingIcon={<SpotifyIcon icon="artist" iconSize={16} />}
-                />
+                >
+                    <ArtistSelectionMenu
+                        artists={props.track.artists}
+                        onArtistClick={props.onArtistClick}
+                    />
+                </SubmenuItem>
             )}
 
             <Spicetify.ReactComponent.MenuItem
