@@ -26,7 +26,7 @@ import {
     queryTracksCount,
 } from 'custom-apps/better-local-files/src/db/db';
 import { navigateTo } from 'custom-apps/better-local-files/src/utils/history.utils';
-import { useLiveQuery } from '@shared/dexie/use-live-query';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styles from '../../../css/app.module.scss';
 import { playContext, playTrack } from '../../../utils/player.utils';

@@ -1,5 +1,5 @@
 import { TextComponent } from '@shared/components/ui/TextComponent/TextComponent';
-import { useLiveQuery } from '@shared/dexie/use-live-query';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import { highlightSearchTerm } from 'highlight-search-term';
 import { Trash } from 'lucide-react';
 import React, { useEffect } from 'react';

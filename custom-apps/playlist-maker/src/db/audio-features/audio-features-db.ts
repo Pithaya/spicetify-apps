@@ -1,4 +1,4 @@
-import { Dexie, type EntityTable } from '@shared/dexie/dexie';
+import { Dexie, type EntityTable } from '@shared/db/dexie';
 import type { CachedAudioFeatures } from './cached-audio-features';
 
 const dbName = 'playlist-maker:audio-features';

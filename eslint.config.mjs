@@ -98,13 +98,13 @@ export default [
                         {
                             name: 'dexie',
                             message:
-                                "Import from '@shared/dexie/dexie': the 'dexie' entry point throws when another Spicetify app has loaded a different Dexie version.",
+                                "Import from '@shared/db/dexie': the 'dexie' entry point throws when another Spicetify app has loaded a different Dexie version.",
                             allowTypeImports: true,
                         },
                         {
                             name: 'dexie-react-hooks',
                             message:
-                                "Import useLiveQuery from '@shared/dexie/use-live-query': 'dexie-react-hooks' loads the 'dexie' entry point.",
+                                "Import useLiveQuery from '@shared/hooks/use-live-query': 'dexie-react-hooks' loads the 'dexie' entry point.",
                         },
                     ],
                 },

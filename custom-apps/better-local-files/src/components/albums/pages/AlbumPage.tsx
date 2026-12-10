@@ -11,7 +11,7 @@ import {
 import { db } from 'custom-apps/better-local-files/src/db/db';
 import type { CachedAlbum } from 'custom-apps/better-local-files/src/models/cached-album';
 import type { CachedTrack } from 'custom-apps/better-local-files/src/models/cached-track';
-import { useLiveQuery } from '@shared/dexie/use-live-query';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import React from 'react';
 import { navigateTo } from '../../../utils/history.utils';
 import { Header, HeaderImage } from '../../shared/Header';

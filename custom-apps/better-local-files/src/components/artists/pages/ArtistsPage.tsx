@@ -12,7 +12,7 @@ import {
 } from 'custom-apps/better-local-files/src/db/db';
 import type { CachedArtist } from 'custom-apps/better-local-files/src/models/cached-artist';
 import { playContext } from 'custom-apps/better-local-files/src/utils/player.utils';
-import { useLiveQuery } from '@shared/dexie/use-live-query';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import React, { useState } from 'react';
 import styles from '../../../css/app.module.scss';
 import { SearchInput } from '../../shared/filters/SearchInput/SearchInput';
