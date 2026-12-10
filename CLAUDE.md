@@ -68,6 +68,7 @@ GitHub Actions in [.github/workflows/](.github/workflows/) build each custom app
 - **Extension entrypoint** is `src/app.tsx` exporting a default `main` async function; it registers context-menu items / listeners using `Spicetify.ContextMenu`, `Spicetify.Topbar`, etc.
 - **`src/settings.json`** (per workspace) configures `spicetify-creator`: `nameId` (required), and for custom apps `displayName`, `icon`, `activeIcon`.
 - **State patterns vary by app.** `eternal-jukebox` uses RxJS + `observable-hooks` and attaches a singleton to `window.jukebox`. `playlist-maker` uses Zustand stores, Dexie (IndexedDB), and react-hook-form + zod. Match the existing pattern inside the workspace you're editing rather than introducing a new one.
+- **Dexie comes from `@shared/dexie`.** Import Dexie from [libs/shared/src/dexie/dexie.ts](libs/shared/src/dexie/dexie.ts) and `useLiveQuery` from [libs/shared/src/dexie/use-live-query.ts](libs/shared/src/dexie/use-live-query.ts), never `'dexie'` or `'dexie-react-hooks'` (ESLint enforces this). The `'dexie'` entry point shares one Dexie per page through a global and throws when another Spicetify app, such as Marketplace, has loaded a different version first; the core build these modules use stays private to the app.
 
 ## Code style
 

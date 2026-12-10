@@ -1,4 +1,4 @@
-import Dexie from 'dexie';
+import Dexie from '@shared/dexie/dexie';
 import type { SavedWorkflow } from '../db/workflows/saved-workflow';
 import { insertLegacyWorkflows } from '../db/workflows/workflow-db';
 

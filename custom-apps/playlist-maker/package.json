@@ -24,7 +24,6 @@
         "@types/semver": "^7.7.0",
         "@types/uuid": "^10.0.0",
         "dexie": "^4.2.0",
-        "dexie-react-hooks": "^4.2.0",
         "downshift": "^9.0.8",
         "highlight-search-term": "^1.0.3",
         "jsdom": "^24.1.0",

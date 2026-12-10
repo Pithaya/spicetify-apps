@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { type EntityTable } from '@shared/dexie/dexie';
 import type { SavedLegacyWorkflow } from '../../utils/storage-utils';
 import type { SavedWorkflow, SavedWorkflowMetadata } from './saved-workflow';
 

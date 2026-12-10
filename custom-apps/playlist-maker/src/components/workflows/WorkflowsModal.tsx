@@ -1,5 +1,5 @@
 import { TextComponent } from '@shared/components/ui/TextComponent/TextComponent';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@shared/dexie/use-live-query';
 import { Import, Trash } from 'lucide-react';
 import React from 'react';
 import { useDebouncedCallback } from 'use-debounce';
