@@ -3,7 +3,7 @@ import { getTranslation } from '@shared/utils/translations.utils';
 import { ARTISTS_ROUTE } from 'custom-apps/better-local-files/src/constants/constants';
 import { db, getArtistTracks } from 'custom-apps/better-local-files/src/db/db';
 import type { CachedArtist } from 'custom-apps/better-local-files/src/models/cached-artist';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import React from 'react';
 import { Header, HeaderImage } from '../../shared/Header';
 import { ArtistTrackList } from '../track-list/ArtistTrackList';

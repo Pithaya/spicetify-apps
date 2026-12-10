@@ -5,7 +5,7 @@ import { useIntersectionObserver } from '@shared/hooks/use-intersection-observer
 import { ARTIST_ROUTE } from 'custom-apps/better-local-files/src/constants/constants';
 import { getArtistTrackUris } from 'custom-apps/better-local-files/src/db/db';
 import type { CachedArtist } from 'custom-apps/better-local-files/src/models/cached-artist';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import { highlightSearchTerm } from 'highlight-search-term';
 import React, { useEffect, useRef, useState } from 'react';
 import styles from '../../../css/app.module.scss';

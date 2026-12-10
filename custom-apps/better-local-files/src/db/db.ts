@@ -3,7 +3,7 @@ import type {
     LibraryHeaders,
     SortOrder,
 } from '@shared/components/track-list/models/sort-option';
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { type EntityTable } from '@shared/db/dexie';
 import type { Album } from '../models/album';
 import type { CachedAlbum } from '../models/cached-album';
 import type { CachedArtist } from '../models/cached-artist';

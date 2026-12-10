@@ -91,6 +91,24 @@ export default [
             '@typescript-eslint/no-unnecessary-condition': 'warn',
             'sonarjs/jsx-no-leaked-render': 'off',
             'sonarjs/function-return-type': 'off',
+            '@typescript-eslint/no-restricted-imports': [
+                'error',
+                {
+                    paths: [
+                        {
+                            name: 'dexie',
+                            message:
+                                "Import from '@shared/db/dexie': the 'dexie' entry point throws when another Spicetify app has loaded a different Dexie version.",
+                            allowTypeImports: true,
+                        },
+                        {
+                            name: 'dexie-react-hooks',
+                            message:
+                                "Import useLiveQuery from '@shared/hooks/use-live-query': 'dexie-react-hooks' loads the 'dexie' entry point.",
+                        },
+                    ],
+                },
+            ],
         },
     },
 ];

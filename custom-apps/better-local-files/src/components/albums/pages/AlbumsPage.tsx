@@ -9,7 +9,7 @@ import { getTranslation } from '@shared/utils/translations.utils';
 import { queryAlbums } from 'custom-apps/better-local-files/src/db/db';
 import type { CachedAlbum } from 'custom-apps/better-local-files/src/models/cached-album';
 import { playContext } from 'custom-apps/better-local-files/src/utils/player.utils';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import React, { useState } from 'react';
 import styles from '../../../css/app.module.scss';
 import { SearchInput } from '../../shared/filters/SearchInput/SearchInput';

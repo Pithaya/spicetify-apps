@@ -1,7 +1,7 @@
 import { TextComponent } from '@shared/components/ui/TextComponent/TextComponent';
 import { getTranslation } from '@shared/utils/translations.utils';
 import { db } from 'custom-apps/better-local-files/src/db/db';
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useLiveQuery } from '@shared/hooks/use-live-query';
 import { Folder } from 'lucide-react';
 import React from 'react';
 import styles from '../../../css/app.module.scss';
