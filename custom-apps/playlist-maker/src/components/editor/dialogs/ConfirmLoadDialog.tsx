@@ -8,7 +8,7 @@ import useAppStore, {
 import React from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-export function ConfirmLoadDialog(): JSX.Element {
+export function ConfirmLoadDialog(): JSX.Element | null {
     const { loadWorkflow }: Pick<AppState, 'loadWorkflow'> = useAppStore(
         useShallow((state) => ({ loadWorkflow: state.loadWorkflow })),
     );
@@ -29,6 +29,10 @@ export function ConfirmLoadDialog(): JSX.Element {
             };
         }),
     );
+
+    if (!showConfirmLoadModal) {
+        return null;
+    }
 
     return (
         <Spicetify.ReactComponent.ConfirmDialog

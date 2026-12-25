@@ -7,7 +7,7 @@ import useAppStore, {
 import React from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-export function ConfirmNewDialog(): JSX.Element {
+export function ConfirmNewDialog(): JSX.Element | null {
     const { resetState }: Pick<AppState, 'resetState'> = useAppStore(
         useShallow((state) => ({ resetState: state.resetState })),
     );
@@ -24,6 +24,10 @@ export function ConfirmNewDialog(): JSX.Element {
                 };
             }),
         );
+
+    if (!showConfirmNewModal) {
+        return null;
+    }
 
     return (
         <Spicetify.ReactComponent.ConfirmDialog
