@@ -5,7 +5,7 @@ import useDialogStore, {
 import React from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-export function ConfirmDeleteDialog(): JSX.Element {
+export function ConfirmDeleteDialog(): JSX.Element | null {
     const {
         showConfirmDeleteModal,
         setShowConfirmDeleteModal,
@@ -24,6 +24,10 @@ export function ConfirmDeleteDialog(): JSX.Element {
             };
         }),
     );
+
+    if (!showConfirmDeleteModal) {
+        return null;
+    }
 
     return (
         <Spicetify.ReactComponent.ConfirmDialog
